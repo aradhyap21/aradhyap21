@@ -22,13 +22,13 @@ THEMES = {
         bg="#FAF8F4", grid="#ECE8E0", grid2="#E0DACE", ink="#14161A",
         sub="#4F535A", faint="#868A91", card="#FFFFFF", line="#D5CFC3",
         violet="#5B47E0", coral="#E0441C", teal="#0B8F80", amber="#B86E00", pink="#CC2E66",
-        tint=0.10, glow=0.20,
+        tint=0.10, glow=0.20, on_strong="#FFFFFF",
     ),
     "dark": dict(
         bg="#0B0E14", grid="#141923", grid2="#1C2330", ink="#EEF0F4",
         sub="#A7ADB8", faint="#6B7382", card="#121821", line="#2A3342",
         violet="#9D8CFF", coral="#FF6A3D", teal="#2DD4BF", amber="#FFB547", pink="#FF5C8A",
-        tint=0.14, glow=0.30,
+        tint=0.14, glow=0.30, on_strong="#0B0E14",
     ),
 }
 HUES = ["violet", "coral", "teal", "amber", "pink"]
@@ -261,8 +261,8 @@ def box(t, x, y, w, h, title, lines=(), hue="violet", strong=None):
     c = t[hue]
     if strong:
         out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="url(#{strong})"/>',
-               text(x + 16, y + 28, title, "sans", 16, 800, extra='fill="#FFFFFF"')]
-        out += [text(x + 16, y + 49 + k * 17, ln, "mono", 11, 600, extra='fill="#FFFFFF" fill-opacity=".92"')
+               text(x + 16, y + 28, title, "sans", 16, 800, extra=fill(t["on_strong"]))]
+        out += [text(x + 16, y + 49 + k * 17, ln, "mono", 11, 600, extra=fill(t["on_strong"]) + ' fill-opacity=".92"')
                 for k, ln in enumerate(lines)]
         return "\n".join(out)
     out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{t["card"]}" stroke="{c}" stroke-opacity=".5"/>',
@@ -336,13 +336,57 @@ def echomind(t):
                "\n".join(b), t)
 
 
+def engram(t):
+    w, h = 1280, 452
+    b = [defs(t, w, h, extra=(f'<linearGradient id="h-teal-violet" x1="0" y1="0" x2="1" y2="0">'
+                              f'<stop offset="0" stop-color="{t["teal"]}"/><stop offset="1" stop-color="{t["violet"]}"/></linearGradient>')),
+         backdrop(t, w, h, [("teal", 1160, 120, 280), ("amber", 380, 460, 260)]),
+         header(t, "FIG. 04 — ENGRAM", "Engram · AI memory engine",
+                "Knowledge stored as a temporal graph that forgets like we do, and retrieved by causal paths, not just similar text.", "teal")]
+    # write path
+    W = 160
+    b.append(text(32, W - 12, "WRITE PATH", "mono faint", 11, 700, extra='letter-spacing="1.5"'))
+    b.append(box(t, 32, W, 170, 78, "Text / PDF / Word", ["notes, docs, uploads"], "amber"))
+    b.append(box(t, 240, W, 220, 78, "Extract", ["NVIDIA NIM LLM →", "entities + relations"], "violet"))
+    b.append(box(t, 498, W, 232, 78, "Resolve entities", ["embeddings + LLM scoring", "MERGE · CREATE_NEW · …"], "violet"))
+    b.append(box(t, 768, W, 214, 78, "Conflict check", ["exclusive facts invalidate", "older edges, no overwrite"], "coral"))
+    b.append(box(t, 1020, W - 6, 228, 90, "Knowledge graph", ["temporal nodes + edges", "Supabase Postgres", "SQLite fallback"], strong="h-teal-violet"))
+    b.append(arrow(t, 202, W + 39, 240, W + 39, "amber", 0))
+    b.append(arrow(t, 460, W + 39, 498, W + 39, "violet", .4))
+    b.append(arrow(t, 730, W + 39, 768, W + 39, "violet", .8))
+    b.append(arrow(t, 982, W + 39, 1020, W + 39, "coral", 1.2))
+    # bus from the graph down to retrieval
+    R = 318
+    bus = f"M 1134 {W+84} V {R-26} H 390 V {R}"
+    b.append(f'<path d="{bus}" class="edge"/>')
+    b.append(f'<path d="{bus}" class="flow" stroke="{t["teal"]}" style="animation-delay:1.6s"/>')
+    b.append(f'<path d="M 385 {R-7} L 390 {R} L 395 {R-7}" stroke="{t["teal"]}" stroke-width="2" fill="none" stroke-linecap="round"/>')
+    b.append(f'<rect x="640" y="{R-37}" width="244" height="22" rx="11" fill="{t["bg"]}"/>')
+    b.append(f'<rect x="640" y="{R-37}" width="244" height="22" rx="11" fill="{t["teal"]}" fill-opacity="{t["tint"]}"/>')
+    b.append(text(762, R - 22, "edges fade: R = e^(−t/S)", "mono", 11, 700, "middle", fill(t["teal"])))
+    # read path
+    b.append(text(32, R - 12, "READ PATH", "mono faint", 11, 700, extra='letter-spacing="1.5"'))
+    b.append(box(t, 32, R, 170, 78, "Question", ["natural language"], "pink"))
+    b.append(box(t, 240, R, 300, 78, "Decay-weighted Dijkstra", ["multi-source causal paths", "recall strengthens memories"], "teal"))
+    b.append(box(t, 578, R, 250, 78, "Rank", ["newer facts outrank old", "relations matching the question"], "amber"))
+    b.append(box(t, 866, R, 382, 78, "Insight synthesis", ["LLM surfaces non-obvious links across", "the retrieved paths"], strong="h-violet-pink"))
+    b.append(arrow(t, 202, R + 39, 240, R + 39, "pink", 0.2))
+    b.append(arrow(t, 540, R + 39, 578, R + 39, "teal", .6))
+    b.append(arrow(t, 828, R + 39, 866, R + 39, "amber", 1.0))
+    b.append(text(32, R + 112, "+ Recursive Language Model: the LLM writes code and recurses over slices to answer across long context",
+                  "mono sub", 11, 500))
+    return svg(w, h, "Engram architecture: text is extracted into entities and relations, resolved, conflict-checked and stored "
+               "as a temporal knowledge graph; questions are answered by decay-weighted Dijkstra retrieval, ranking and LLM insight synthesis",
+               "\n".join(b), t)
+
+
 # ---------------------------------------------------------------- skills board
 SKILLS = [
     ("LANGUAGES", "coral", ["Python", "C++", "SQL"]),
     ("ML & AI", "violet", ["PyTorch", "Hugging Face Transformers", "LLM fine-tuning", "RAG", "LangGraph", "MCP", "OpenAI API"]),
     ("VISION & AUDIO", "teal", ["YOLOv8", "EasyOCR", "Multimodal fusion"]),
-    ("BACKEND & DATA", "amber", ["FastAPI", "Pandas", "Streamlit"]),
-    ("CLOUD & DEVOPS", "pink", ["AWS SageMaker", "AWS Bedrock", "Docker", "GitHub Actions", "SonarQube", "pytest"]),
+    ("BACKEND & DATA", "amber", ["FastAPI", "PostgreSQL", "SQLite", "Pandas", "Streamlit"]),
+    ("CLOUD & DEVOPS", "pink", ["AWS SageMaker", "AWS Bedrock", "Docker", "GitHub Actions", "SonarQube", "pytest", "NVIDIA NIM"]),
 ]
 
 
@@ -417,7 +461,7 @@ def pill(t, label, hue, glyph):
 def main():
     for f in OUT.glob("*.svg"):
         f.unlink()
-    jobs = [("banner", banner), ("metrics", metrics), ("aura", aura), ("echomind", echomind),
+    jobs = [("banner", banner), ("metrics", metrics), ("aura", aura), ("echomind", echomind), ("engram", engram),
             ("skills", skills), ("divider", divider)]
     for theme, t in THEMES.items():
         for name, fn in jobs:

@@ -70,6 +70,25 @@ I'm a Computer Science & Engineering undergraduate at **SRM Institute of Science
 
 </details>
 
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/engram-dark.svg"><img src="assets/engram-light.svg" alt="Engram architecture: text is extracted into entities and relations, resolved, conflict-checked and stored as a temporal knowledge graph; questions are answered by decay-weighted Dijkstra retrieval, ranking and LLM insight synthesis" width="100%"></picture>
+
+**[Engram](https://github.com/aradhyap21/Engram) — AI memory engine.** Stores knowledge as a temporal knowledge graph whose edges fade along the Ebbinghaus forgetting curve. Instead of returning merely similar text like RAG, it retrieves *causally relevant* memories with Dijkstra and synthesizes new insights from non-obvious connections.
+
+<details>
+<summary><b>Engineering highlights</b> · Python · FastAPI · NVIDIA NIM · PostgreSQL · Knowledge graphs</summary>
+<br>
+
+- LLM-powered extraction (NVIDIA NIM) turns text, PDFs and Word documents into typed entities and relationships.
+- Entity resolution combines embedding search with LLM scoring (`MERGE` / `CREATE_NEW` / `RELATED_SUBENTITY` / `NEEDS_REVIEW`), so no silent duplicates.
+- Temporal conflict detection: exclusive facts such as `lives_in` invalidate older edges instead of overwriting them.
+- Decay-aware retrieval runs multi-source Dijkstra over edges weighted by `R = e^(-t/S)`; frequently retrieved memories grow stronger, and newer facts and question-matching relations rank first.
+- Includes a Recursive Language Model that answers over long context by letting the LLM write code and recurse on slices of the data.
+- Supabase (PostgreSQL) storage with a SQLite fallback, a Cytoscape.js graph UI, and CI on Python 3.10, 3.12 and 3.13.
+
+</details>
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" alt="" width="100%" aria-hidden="true"></picture></p>
 
 ## Skills

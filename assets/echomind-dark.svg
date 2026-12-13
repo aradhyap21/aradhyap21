@@ -60,9 +60,9 @@
 <text x="48" y="324" class="sans" font-size="15" font-weight="700" text-anchor="start" fill="#FFB547">Audio</text>
 <text x="48" y="344" class="mono sub" font-size="11" font-weight="400" text-anchor="start" >speech signal features</text>
 <rect x="440" y="202" width="260" height="102" rx="10" fill="url(#h-violet-pink)"/>
-<text x="456" y="230" class="sans" font-size="16" font-weight="800" text-anchor="start" fill="#FFFFFF">Late fusion</text>
-<text x="456" y="251" class="mono" font-size="11" font-weight="600" text-anchor="start" fill="#FFFFFF" fill-opacity=".92">weighted text / face / audio</text>
-<text x="456" y="268" class="mono" font-size="11" font-weight="600" text-anchor="start" fill="#FFFFFF" fill-opacity=".92">user-adjustable weights</text>
+<text x="456" y="230" class="sans" font-size="16" font-weight="800" text-anchor="start" fill="#0B0E14">Late fusion</text>
+<text x="456" y="251" class="mono" font-size="11" font-weight="600" text-anchor="start" fill="#0B0E14" fill-opacity=".92">weighted text / face / audio</text>
+<text x="456" y="268" class="mono" font-size="11" font-weight="600" text-anchor="start" fill="#0B0E14" fill-opacity=".92">user-adjustable weights</text>
 <rect x="820" y="212" width="170" height="82" rx="10" fill="#121821" stroke="#2DD4BF" stroke-opacity=".5"/>
 <rect x="820" y="212" width="170" height="82" rx="10" fill="#2DD4BF" fill-opacity="0.098"/>
 <rect x="820" y="224" width="3" height="58" rx="1.5" fill="#2DD4BF"/>
