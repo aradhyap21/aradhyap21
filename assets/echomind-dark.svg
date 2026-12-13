@@ -1,59 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="EchoMind architecture: text, face and audio models feed a weighted late-fusion layer served by FastAPI">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="372" viewBox="0 0 1280 372" role="img" aria-label="EchoMind architecture: text, face and audio models feed a weighted late-fusion layer served by FastAPI">
 <title>EchoMind architecture: text, face and audio models feed a weighted late-fusion layer served by FastAPI</title>
 <style>
   .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-  .ink { fill: #ECEEF1; }
-  .sub { fill: #A3A9B3; }
-  .faint { fill: #6B7380; }
-  .acc { fill: #FF6A3D; }
-  .edge { stroke: #2C3542; stroke-width: 1.5; fill: none; }
-  .flow { stroke: #FF6A3D; stroke-width: 2; fill: none; stroke-linecap: round;
-           stroke-dasharray: 6 220; animation: flow 3.2s linear infinite; }
+  .ink { fill: #EEF0F4; }
+  .sub { fill: #A7ADB8; }
+  .faint { fill: #6B7382; }
+  .edge { stroke: #2A3342; stroke-width: 1.5; fill: none; }
+  .flow { stroke-width: 2.5; fill: none; stroke-linecap: round;
+           stroke-dasharray: 8 220; animation: flow 3.2s linear infinite; }
   .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .blink { animation: blink 1.1s steps(1) infinite; }
-  @keyframes flow { from { stroke-dashoffset: 226; } to { stroke-dashoffset: 0; } }
-  @keyframes pulse { 0%,100% { opacity: .25; transform: scale(1); } 50% { opacity: .9; transform: scale(1.6); } }
-  @keyframes blink { 50% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .flow, .pulse, .blink { animation: none; } .flow { stroke-dasharray: none; opacity: .35; } }
+  .rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .spin { animation: spin 60s linear infinite; transform-origin: center; transform-box: fill-box; }
+  .drift { animation: drift 14s ease-in-out infinite alternate; }
+  @keyframes flow { from { stroke-dashoffset: 228; } to { stroke-dashoffset: 0; } }
+  @keyframes pulse { 0%,100% { opacity: .2; transform: scale(1); } 50% { opacity: .85; transform: scale(1.8); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes drift { from { transform: translate(0,0); } to { transform: translate(-60px, 30px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .pulse, .rise, .spin, .drift { animation: none; }
+    .flow { stroke-dasharray: none; opacity: .4; }
+  }
 </style>
 <defs>
   <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse">
-    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#171C24" stroke-width="1"/>
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#141923" stroke-width="1"/>
   </pattern>
   <pattern id="G" width="120" height="120" patternUnits="userSpaceOnUse">
     <rect width="120" height="120" fill="url(#g)"/>
-    <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#202733" stroke-width="1"/>
+    <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#1C2330" stroke-width="1"/>
   </pattern>
+  <clipPath id="frame"><rect width="1280" height="372" rx="16"/></clipPath>
+  <linearGradient id="h-violet-coral" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9D8CFF"/><stop offset="1" stop-color="#FF6A3D"/></linearGradient><linearGradient id="h-violet-pink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9D8CFF"/><stop offset="1" stop-color="#FF5C8A"/></linearGradient><linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9D8CFF"/><stop offset=".35" stop-color="#FF6A3D"/><stop offset=".65" stop-color="#FFB547"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient><radialGradient id="orb-violet"><stop offset="0" stop-color="#9D8CFF" stop-opacity="0.3"/><stop offset="1" stop-color="#9D8CFF" stop-opacity="0"/></radialGradient><radialGradient id="orb-coral"><stop offset="0" stop-color="#FF6A3D" stop-opacity="0.3"/><stop offset="1" stop-color="#FF6A3D" stop-opacity="0"/></radialGradient><radialGradient id="orb-teal"><stop offset="0" stop-color="#2DD4BF" stop-opacity="0.3"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient><radialGradient id="orb-amber"><stop offset="0" stop-color="#FFB547" stop-opacity="0.3"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient><radialGradient id="orb-pink"><stop offset="0" stop-color="#FF5C8A" stop-opacity="0.3"/><stop offset="1" stop-color="#FF5C8A" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="1280" height="360" rx="14" fill="#0E1116"/>
-<rect width="1280" height="360" rx="14" fill="url(#G)"/>
-<text x="32" y="44" class="mono faint" font-size="12" font-weight="500" text-anchor="start" letter-spacing="1.5">FIG. 03 — ECHOMIND</text>
-<text x="32" y="78" class="sans ink" font-size="26" font-weight="700" text-anchor="start" letter-spacing="-.5">EchoMind · multimodal emotion intelligence</text>
-<text x="32" y="102" class="sans sub" font-size="15" font-weight="400" text-anchor="start" >Text, face and voice signals fused in real time into one emotional read.</text>
-<rect x="32" y="140" width="280" height="62" rx="8" fill="#141A22" stroke="#2C3542"/>
-<text x="46" y="166" class="sans ink" font-size="15" font-weight="600" text-anchor="start" >Text</text>
-<text x="46" y="186" class="mono faint" font-size="11" font-weight="400" text-anchor="start" >RoBERTa · GoEmotions 58K · F1 ≥ 0.65</text>
-<rect x="32" y="216" width="280" height="62" rx="8" fill="#141A22" stroke="#2C3542"/>
-<text x="46" y="242" class="sans ink" font-size="15" font-weight="600" text-anchor="start" >Face</text>
-<text x="46" y="262" class="mono faint" font-size="11" font-weight="400" text-anchor="start" >webcam · async thread · 25–30 FPS</text>
-<rect x="32" y="292" width="280" height="62" rx="8" fill="#141A22" stroke="#2C3542"/>
-<text x="46" y="318" class="sans ink" font-size="15" font-weight="600" text-anchor="start" >Audio</text>
-<text x="46" y="338" class="mono faint" font-size="11" font-weight="400" text-anchor="start" >speech signal features</text>
-<rect x="440" y="196" width="260" height="102" rx="8" fill="#ECEEF1" stroke="#ECEEF1"/>
-<text x="454" y="222" class="sans" font-size="15" font-weight="600" text-anchor="start" fill="#0E1116">Late fusion</text>
-<text x="454" y="242" class="mono" font-size="11" font-weight="400" text-anchor="start" fill="#2A1A14">weighted text / face / audio</text>
-<text x="454" y="259" class="mono" font-size="11" font-weight="400" text-anchor="start" fill="#2A1A14">user-adjustable weights</text>
-<rect x="820" y="206" width="170" height="82" rx="8" fill="#141A22" stroke="#2C3542"/>
-<text x="834" y="232" class="sans ink" font-size="15" font-weight="600" text-anchor="start" >FastAPI</text>
-<text x="834" y="252" class="mono faint" font-size="11" font-weight="400" text-anchor="start" >serving layer</text>
-<rect x="1060" y="206" width="188" height="82" rx="8" fill="#141A22" stroke="#2C3542"/>
-<text x="1074" y="232" class="sans ink" font-size="15" font-weight="600" text-anchor="start" >Emotion</text>
-<text x="1074" y="252" class="mono faint" font-size="11" font-weight="400" text-anchor="start" >live prediction</text>
-<path d="M 312 171 C 376.0 171, 376.0 247, 440 247" class="edge"/><path d="M 312 171 C 376.0 171, 376.0 247, 440 247" class="flow" style="animation-delay:0.00s"/><path d="M 433 242 L 440 247 L 433 252" stroke="#2C3542" stroke-width="1.5" fill="none"/>
-<path d="M 312 247 C 376.0 247, 376.0 247, 440 247" class="edge"/><path d="M 312 247 C 376.0 247, 376.0 247, 440 247" class="flow" style="animation-delay:0.30s"/><path d="M 433 242 L 440 247 L 433 252" stroke="#2C3542" stroke-width="1.5" fill="none"/>
-<path d="M 312 323 C 376.0 323, 376.0 247, 440 247" class="edge"/><path d="M 312 323 C 376.0 323, 376.0 247, 440 247" class="flow" style="animation-delay:0.60s"/><path d="M 433 242 L 440 247 L 433 252" stroke="#2C3542" stroke-width="1.5" fill="none"/>
-<path d="M 700 247 C 760.0 247, 760.0 247, 820 247" class="edge"/><path d="M 700 247 C 760.0 247, 760.0 247, 820 247" class="flow" style="animation-delay:1.00s"/><path d="M 813 242 L 820 247 L 813 252" stroke="#2C3542" stroke-width="1.5" fill="none"/>
-<path d="M 990 247 C 1025.0 247, 1025.0 247, 1060 247" class="edge"/><path d="M 990 247 C 1025.0 247, 1025.0 247, 1060 247" class="flow" style="animation-delay:1.40s"/><path d="M 1053 242 L 1060 247 L 1053 252" stroke="#2C3542" stroke-width="1.5" fill="none"/>
-<text x="570" y="326" class="mono acc" font-size="12" font-weight="600" text-anchor="middle" >text model published on Hugging Face Hub</text>
+<rect width="1280" height="372" rx="16" fill="#0B0E14"/>
+<g clip-path="url(#frame)">
+<g class="drift" style="animation-delay:-0s"><circle cx="1180" cy="320" r="260" fill="url(#orb-pink)"/></g>
+<g class="drift" style="animation-delay:-4s"><circle cx="560" cy="60" r="240" fill="url(#orb-violet)"/></g>
+<rect width="1280" height="372" fill="url(#G)" opacity=".7"/></g>
+<rect x="32" y="30" width="174" height="24" rx="12" fill="#FF5C8A" fill-opacity="0.14"/>
+<text x="45" y="46" class="mono" font-size="11" font-weight="700" text-anchor="start" fill="#FF5C8A" letter-spacing="1.5">FIG. 03 — ECHOMIND</text>
+<text x="32" y="90" class="sans ink" font-size="28" font-weight="800" text-anchor="start" letter-spacing="-.6">EchoMind · multimodal emotion intelligence</text>
+<text x="32" y="114" class="sans sub" font-size="15" font-weight="400" text-anchor="start" >Text, face and voice signals fused in real time into one emotional read.</text>
+<rect x="32" y="146" width="300" height="62" rx="10" fill="#121821" stroke="#9D8CFF" stroke-opacity=".5"/>
+<rect x="32" y="146" width="300" height="62" rx="10" fill="#9D8CFF" fill-opacity="0.098"/>
+<rect x="32" y="158" width="3" height="38" rx="1.5" fill="#9D8CFF"/>
+<text x="48" y="172" class="sans" font-size="15" font-weight="700" text-anchor="start" fill="#9D8CFF">Text</text>
+<text x="48" y="192" class="mono sub" font-size="11" font-weight="400" text-anchor="start" >RoBERTa · GoEmotions 58K · F1 ≥ 0.65</text>
+<rect x="32" y="222" width="300" height="62" rx="10" fill="#121821" stroke="#2DD4BF" stroke-opacity=".5"/>
+<rect x="32" y="222" width="300" height="62" rx="10" fill="#2DD4BF" fill-opacity="0.098"/>
+<rect x="32" y="234" width="3" height="38" rx="1.5" fill="#2DD4BF"/>
+<text x="48" y="248" class="sans" font-size="15" font-weight="700" text-anchor="start" fill="#2DD4BF">Face</text>
+<text x="48" y="268" class="mono sub" font-size="11" font-weight="400" text-anchor="start" >webcam · async thread · 25–30 FPS</text>
+<rect x="32" y="298" width="300" height="62" rx="10" fill="#121821" stroke="#FFB547" stroke-opacity=".5"/>
+<rect x="32" y="298" width="300" height="62" rx="10" fill="#FFB547" fill-opacity="0.098"/>
+<rect x="32" y="310" width="3" height="38" rx="1.5" fill="#FFB547"/>
+<text x="48" y="324" class="sans" font-size="15" font-weight="700" text-anchor="start" fill="#FFB547">Audio</text>
+<text x="48" y="344" class="mono sub" font-size="11" font-weight="400" text-anchor="start" >speech signal features</text>
+<rect x="440" y="202" width="260" height="102" rx="10" fill="url(#h-violet-pink)"/>
+<text x="456" y="230" class="sans" font-size="16" font-weight="800" text-anchor="start" fill="#FFFFFF">Late fusion</text>
+<text x="456" y="251" class="mono" font-size="11" font-weight="600" text-anchor="start" fill="#FFFFFF" fill-opacity=".92">weighted text / face / audio</text>
+<text x="456" y="268" class="mono" font-size="11" font-weight="600" text-anchor="start" fill="#FFFFFF" fill-opacity=".92">user-adjustable weights</text>
+<rect x="820" y="212" width="170" height="82" rx="10" fill="#121821" stroke="#2DD4BF" stroke-opacity=".5"/>
+<rect x="820" y="212" width="170" height="82" rx="10" fill="#2DD4BF" fill-opacity="0.098"/>
+<rect x="820" y="224" width="3" height="58" rx="1.5" fill="#2DD4BF"/>
+<text x="836" y="238" class="sans" font-size="15" font-weight="700" text-anchor="start" fill="#2DD4BF">FastAPI</text>
+<text x="836" y="258" class="mono sub" font-size="11" font-weight="400" text-anchor="start" >serving layer</text>
+<rect x="1060" y="212" width="188" height="82" rx="10" fill="#121821" stroke="#FF5C8A" stroke-opacity=".5"/>
+<rect x="1060" y="212" width="188" height="82" rx="10" fill="#FF5C8A" fill-opacity="0.098"/>
+<rect x="1060" y="224" width="3" height="58" rx="1.5" fill="#FF5C8A"/>
+<text x="1076" y="238" class="sans" font-size="15" font-weight="700" text-anchor="start" fill="#FF5C8A">Emotion</text>
+<text x="1076" y="258" class="mono sub" font-size="11" font-weight="400" text-anchor="start" >live prediction</text>
+<path d="M 332 177 C 386.0 177, 386.0 253, 440 253" class="edge"/><path d="M 332 177 C 386.0 177, 386.0 253, 440 253" class="flow" stroke="#9D8CFF" style="animation-delay:0.00s"/><path d="M 433 248 L 440 253 L 433 258" stroke="#9D8CFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M 332 253 C 386.0 253, 386.0 253, 440 253" class="edge"/><path d="M 332 253 C 386.0 253, 386.0 253, 440 253" class="flow" stroke="#2DD4BF" style="animation-delay:0.30s"/><path d="M 433 248 L 440 253 L 433 258" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M 332 329 C 386.0 329, 386.0 253, 440 253" class="edge"/><path d="M 332 329 C 386.0 329, 386.0 253, 440 253" class="flow" stroke="#FFB547" style="animation-delay:0.60s"/><path d="M 433 248 L 440 253 L 433 258" stroke="#FFB547" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M 700 253 C 760.0 253, 760.0 253, 820 253" class="edge"/><path d="M 700 253 C 760.0 253, 760.0 253, 820 253" class="flow" stroke="#FF5C8A" style="animation-delay:1.00s"/><path d="M 813 248 L 820 253 L 813 258" stroke="#FF5C8A" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M 990 253 C 1025.0 253, 1025.0 253, 1060 253" class="edge"/><path d="M 990 253 C 1025.0 253, 1025.0 253, 1060 253" class="flow" stroke="#FF5C8A" style="animation-delay:1.40s"/><path d="M 1053 248 L 1060 253 L 1053 258" stroke="#FF5C8A" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="410" y="318" width="320" height="22" rx="11" fill="#9D8CFF" fill-opacity="0.14"/>
+<text x="570" y="333" class="mono" font-size="11" font-weight="700" text-anchor="middle" fill="#9D8CFF">text model published on Hugging Face Hub</text>
 </svg>

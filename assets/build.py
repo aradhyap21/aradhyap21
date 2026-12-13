@@ -3,50 +3,82 @@
 
 Run from the repository root:  python3 assets/build.py
 Every SVG in assets/ is rewritten. Edit content here, not in the SVG files.
+
+GitHub shows README images as <img>, so the artwork can animate (CSS and SMIL)
+but cannot react to hover or run scripts. Clickable parts are separate images
+wrapped in links in README.md (the pill-*.svg buttons).
 """
+import math
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 OUT = Path(__file__).resolve().parent
 
+# Hues carry meaning across every piece:
+#   violet = AI / LLMs   coral = primary   teal = vision & infra
+#   amber  = data / cloud   pink = outputs & results
 THEMES = {
     "light": dict(
-        bg="#F7F5F0", grid="#E7E3DA", grid2="#D9D3C6", ink="#15171A",
-        sub="#55585E", faint="#8C8F94", card="#FFFFFF", line="#C9C3B6",
-        accent="#E8461E", accent_soft="#FBE3DA",
+        bg="#FAF8F4", grid="#ECE8E0", grid2="#E0DACE", ink="#14161A",
+        sub="#4F535A", faint="#868A91", card="#FFFFFF", line="#D5CFC3",
+        violet="#5B47E0", coral="#E0441C", teal="#0B8F80", amber="#B86E00", pink="#CC2E66",
+        tint=0.10, glow=0.20,
     ),
     "dark": dict(
-        bg="#0E1116", grid="#171C24", grid2="#202733", ink="#ECEEF1",
-        sub="#A3A9B3", faint="#6B7380", card="#141A22", line="#2C3542",
-        accent="#FF6A3D", accent_soft="#2A1A14",
+        bg="#0B0E14", grid="#141923", grid2="#1C2330", ink="#EEF0F4",
+        sub="#A7ADB8", faint="#6B7382", card="#121821", line="#2A3342",
+        violet="#9D8CFF", coral="#FF6A3D", teal="#2DD4BF", amber="#FFB547", pink="#FF5C8A",
+        tint=0.14, glow=0.30,
     ),
 }
+HUES = ["violet", "coral", "teal", "amber", "pink"]
 
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
 
-def style(t):
+def fill(c):
+    return f'fill="{c}"'
+
+
+def style(t, extra=""):
     return f"""<style>
   .sans {{ font-family: {SANS}; }}
   .mono {{ font-family: {MONO}; }}
   .ink {{ fill: {t['ink']}; }}
   .sub {{ fill: {t['sub']}; }}
   .faint {{ fill: {t['faint']}; }}
-  .acc {{ fill: {t['accent']}; }}
   .edge {{ stroke: {t['line']}; stroke-width: 1.5; fill: none; }}
-  .flow {{ stroke: {t['accent']}; stroke-width: 2; fill: none; stroke-linecap: round;
-           stroke-dasharray: 6 220; animation: flow 3.2s linear infinite; }}
+  .flow {{ stroke-width: 2.5; fill: none; stroke-linecap: round;
+           stroke-dasharray: 8 220; animation: flow 3.2s linear infinite; }}
   .pulse {{ animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }}
-  .blink {{ animation: blink 1.1s steps(1) infinite; }}
-  @keyframes flow {{ from {{ stroke-dashoffset: 226; }} to {{ stroke-dashoffset: 0; }} }}
-  @keyframes pulse {{ 0%,100% {{ opacity: .25; transform: scale(1); }} 50% {{ opacity: .9; transform: scale(1.6); }} }}
-  @keyframes blink {{ 50% {{ opacity: 0; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .flow, .pulse, .blink {{ animation: none; }} .flow {{ stroke-dasharray: none; opacity: .35; }} }}
+  .rise {{ animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }}
+  .spin {{ animation: spin 60s linear infinite; transform-origin: center; transform-box: fill-box; }}
+  .drift {{ animation: drift 14s ease-in-out infinite alternate; }}
+  @keyframes flow {{ from {{ stroke-dashoffset: 228; }} to {{ stroke-dashoffset: 0; }} }}
+  @keyframes pulse {{ 0%,100% {{ opacity: .2; transform: scale(1); }} 50% {{ opacity: .85; transform: scale(1.8); }} }}
+  @keyframes rise {{ from {{ opacity: 0; transform: translateY(14px); }} to {{ opacity: 1; transform: none; }} }}
+  @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
+  @keyframes drift {{ from {{ transform: translate(0,0); }} to {{ transform: translate(-60px, 30px); }} }}
+{extra}
+  @media (prefers-reduced-motion: reduce) {{
+    .flow, .pulse, .rise, .spin, .drift {{ animation: none; }}
+    .flow {{ stroke-dasharray: none; opacity: .4; }}
+  }}
 </style>"""
 
 
-def grid(t, w, h, step=24):
+def defs(t, w, h, step=24, extra=""):
+    grads = "".join(
+        f'<linearGradient id="h-{a}-{b}" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="{t[a]}"/><stop offset="1" stop-color="{t[b]}"/></linearGradient>'
+        for a, b in [("violet", "coral"), ("violet", "pink")])
+    rainbow = (f'<linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">'
+               f'<stop offset="0" stop-color="{t["violet"]}"/><stop offset=".35" stop-color="{t["coral"]}"/>'
+               f'<stop offset=".65" stop-color="{t["amber"]}"/><stop offset="1" stop-color="{t["teal"]}"/></linearGradient>')
+    orbs = "".join(
+        f'<radialGradient id="orb-{c}"><stop offset="0" stop-color="{t[c]}" stop-opacity="{t["glow"]}"/>'
+        f'<stop offset="1" stop-color="{t[c]}" stop-opacity="0"/></radialGradient>' for c in HUES)
     return f"""<defs>
   <pattern id="g" width="{step}" height="{step}" patternUnits="userSpaceOnUse">
     <path d="M {step} 0 L 0 0 0 {step}" fill="none" stroke="{t['grid']}" stroke-width="1"/>
@@ -55,15 +87,24 @@ def grid(t, w, h, step=24):
     <rect width="{step*5}" height="{step*5}" fill="url(#g)"/>
     <path d="M {step*5} 0 L 0 0 0 {step*5}" fill="none" stroke="{t['grid2']}" stroke-width="1"/>
   </pattern>
-</defs>
-<rect width="{w}" height="{h}" rx="14" fill="{t['bg']}"/>
-<rect width="{w}" height="{h}" rx="14" fill="url(#G)"/>"""
+  <clipPath id="frame"><rect width="{w}" height="{h}" rx="16"/></clipPath>
+  {grads}{rainbow}{orbs}{extra}
+</defs>"""
 
 
-def svg(w, h, title, body, t):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-            f'role="img" aria-label="{escape(title)}">\n<title>{escape(title)}</title>\n'
-            f'{style(t)}\n{body}\n</svg>\n')
+def backdrop(t, w, h, orbs=()):
+    out = [f'<rect width="{w}" height="{h}" rx="16" fill="{t["bg"]}"/>', '<g clip-path="url(#frame)">']
+    for i, (c, x, y, r) in enumerate(orbs):
+        out.append(f'<g class="drift" style="animation-delay:-{i*4}s"><circle cx="{x}" cy="{y}" r="{r}" fill="url(#orb-{c})"/></g>')
+    out.append(f'<rect width="{w}" height="{h}" fill="url(#G)" opacity=".7"/></g>')
+    return "\n".join(out)
+
+
+def svg(w, h, title, body, t, css=""):
+    label = f'role="img" aria-label="{escape(title)}"' if title else 'aria-hidden="true"'
+    ttl = f"<title>{escape(title)}</title>\n" if title else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" {label}>\n'
+            f'{ttl}{style(t, css)}\n{body}\n</svg>\n')
 
 
 def text(x, y, s, cls, size, weight=400, anchor="start", extra=""):
@@ -72,150 +113,317 @@ def text(x, y, s, cls, size, weight=400, anchor="start", extra=""):
 
 
 def crop_marks(t, w, h, m=18, L=10):
-    c = t["faint"]
     pts = [(m, m, 1, 1), (w - m, m, -1, 1), (m, h - m, 1, -1), (w - m, h - m, -1, -1)]
     return "".join(
-        f'<path d="M {x} {y + dy*L} L {x} {y} L {x + dx*L} {y}" stroke="{c}" fill="none" stroke-width="1"/>'
+        f'<path d="M {x} {y + dy*L} L {x} {y} L {x + dx*L} {y}" stroke="{t["faint"]}" fill="none" stroke-width="1"/>'
         for x, y, dx, dy in pts)
 
 
 # ---------------------------------------------------------------- banner
-def banner(t):
-    w, h = 1280, 380
-    b = [grid(t, w, h), crop_marks(t, w, h)]
-    b.append(text(56, 74, "PORTFOLIO / 2026", "mono faint", 13, 500, extra='letter-spacing="2"'))
-    b.append(text(56, 168, "Aradhya Rahul", "sans ink", 62, 700, extra='letter-spacing="-1.5"'))
-    b.append(text(56, 236, "Pandey", "sans ink", 62, 700, extra='letter-spacing="-1.5"'))
-    b.append(f'<rect x="286" y="222" width="14" height="14" fill="{t["accent"]}" class="blink"/>')
-    b.append(text(56, 284, "Machine Learning Engineer — building autonomous,", "sans sub", 20))
-    b.append(text(56, 312, "agentic and multimodal AI systems.", "sans sub", 20))
-    b.append(text(56, 344, "ML INTERN @ IISc BENGALURU  ·  B.TECH CSE @ SRM IST  ·  AWS CERTIFIED ML ENGINEER",
-                  "mono faint", 12, 500, extra='letter-spacing="1"'))
+TYPED = [  # (phrase, hue) — cycles in the banner's typing line
+    ("Machine Learning Engineer", "coral"),
+    ("building autonomous AI agents", "violet"),
+    ("LLMs · RAG · LangGraph · MCP", "teal"),
+    ("real-time multimodal ML", "pink"),
+]
+PERIOD = 16  # seconds for one full cycle of TYPED
 
-    # agent loop figure (RoboChemist orchestrator)
-    cx, cy, r = 1000, 192, 112
-    import math
-    labels = ["design", "execute", "analyze", "optimize", "report"]
+
+def typing_css(widths):
+    n = len(TYPED)
+    slot = 100 / n
+    css = []
+    for i, (phrase, _) in enumerate(TYPED):
+        k, wpx = len(phrase), widths[i]
+        s = i * slot
+        a, b, c = s + slot * .30, s + slot * .80, s + slot * .90
+        pre = f"{s - .01:.2f}% {{ opacity: 0; }}" if i else ""
+        css.append(f"""  @keyframes ty{i} {{
+    0% {{ transform: scaleX(0); }}
+    {s:.2f}% {{ transform: scaleX(0); animation-timing-function: steps({k}, end); }}
+    {a:.2f}% {{ transform: scaleX(1); }}
+    {b:.2f}% {{ transform: scaleX(1); animation-timing-function: steps({k}, end); }}
+    {c:.2f}% {{ transform: scaleX(0); }}
+    100% {{ transform: scaleX(0); }} }}
+  .ty{i} {{ transform-box: fill-box; transform-origin: 0 0; animation: ty{i} {PERIOD}s infinite; }}
+  @keyframes cu{i} {{
+    0% {{ opacity: 0; transform: translateX(0); }} {pre}
+    {s:.2f}% {{ opacity: 1; transform: translateX(0); animation-timing-function: steps({k}, end); }}
+    {a:.2f}% {{ opacity: 1; transform: translateX({wpx:.1f}px); }}
+    {b:.2f}% {{ opacity: 1; transform: translateX({wpx:.1f}px); animation-timing-function: steps({k}, end); }}
+    {c:.2f}% {{ opacity: 1; transform: translateX(0); }}
+    {c + .01:.2f}% {{ opacity: 0; }}
+    100% {{ opacity: 0; }} }}
+  .cu{i} {{ opacity: 0; animation: cu{i} {PERIOD}s infinite; }}""")
+    still = " ".join(f".ty{i} {{ transform: scaleX(0); }}" for i in range(1, n))
+    css.append("  @media (prefers-reduced-motion: reduce) { .ty0, .ty1, .ty2, .ty3, .cu0, .cu1, .cu2, .cu3 "
+               "{ animation: none !important; } " + still + " }")
+    return "\n".join(css)
+
+
+def banner(t):
+    w, h = 1280, 400
+    x0, ty, fs = 56, 292, 22
+    cw = fs * 0.6  # monospace advance
+    widths = [len(p) * cw for p, _ in TYPED]
+    clips = "".join(
+        f'<clipPath id="tc{i}"><rect class="ty{i}" x="{x0}" y="{ty-fs}" width="{widths[i]+2:.1f}" height="{fs+8}"/></clipPath>'
+        for i in range(len(TYPED)))
+    name_grad = (f'<linearGradient id="namegrad" gradientUnits="userSpaceOnUse" x1="{x0}" y1="0" x2="{x0+520}" y2="0" spreadMethod="reflect">'
+                 f'<stop offset="0" stop-color="{t["violet"]}"/><stop offset=".5" stop-color="{t["coral"]}"/>'
+                 f'<stop offset="1" stop-color="{t["amber"]}"/>'
+                 f'<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1040 0" dur="12s" repeatCount="indefinite"/>'
+                 f'</linearGradient>')
+    ring_grad = (f'<linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1">'
+                 f'<stop offset="0" stop-color="{t["violet"]}"/><stop offset=".5" stop-color="{t["teal"]}"/>'
+                 f'<stop offset="1" stop-color="{t["coral"]}"/></linearGradient>')
+    b = [defs(t, w, h, extra=clips + name_grad + ring_grad),
+         backdrop(t, w, h, [("violet", 1040, 60, 300), ("coral", 260, 420, 320), ("teal", 1220, 380, 240)]),
+         crop_marks(t, w, h)]
+
+    # status chip
+    b.append(f'<rect x="{x0}" y="50" width="236" height="30" rx="15" fill="{t["teal"]}" fill-opacity="{t["tint"]}" stroke="{t["teal"]}" stroke-opacity=".5"/>')
+    b.append(f'<circle cx="{x0+18}" cy="65" r="8" fill="{t["teal"]}" class="pulse"/><circle cx="{x0+18}" cy="65" r="4" fill="{t["teal"]}"/>')
+    b.append(text(x0 + 34, 70, "OPEN TO COLLABORATION", "mono", 12, 700, extra=fill(t["teal"]) + ' letter-spacing="1.5"'))
+
+    b.append(text(x0, 168, "Aradhya Rahul", "sans", 66, 800, extra='fill="url(#namegrad)" letter-spacing="-2"'))
+    b.append(text(x0, 238, "Pandey", "sans", 66, 800, extra='fill="url(#namegrad)" letter-spacing="-2"'))
+
+    # typing line
+    b.append(text(x0 - 24, ty, "›", "mono faint", fs, 700))
+    for i, (p, hue) in enumerate(TYPED):
+        b.append(f'<g clip-path="url(#tc{i})">{text(x0, ty, p, "mono", fs, 600, extra=fill(t[hue]))}</g>')
+        b.append(f'<rect class="cu{i}" x="{x0+2}" y="{ty-fs+3}" width="11" height="{fs+2}" fill="{t[hue]}"/>')
+
+    b.append(text(x0, 344, "ML INTERN @ IISc BENGALURU  ·  B.TECH CSE @ SRM IST  ·  AWS CERTIFIED ML ENGINEER",
+                  "mono sub", 12, 500, extra='letter-spacing="1"'))
+    b.append(f'<rect x="{x0}" y="358" width="96" height="3" rx="1.5" fill="url(#rainbow)"/>')
+
+    # agent loop
+    cx, cy, r = 1000, 196, 116
+    labels = [("design", "violet"), ("execute", "coral"), ("analyze", "teal"), ("optimize", "amber"), ("report", "pink")]
     nodes = []
-    for i, lab in enumerate(labels):
+    for i, (lab, hue) in enumerate(labels):
         a = -math.pi / 2 + i * 2 * math.pi / len(labels)
-        nodes.append((cx + r * math.cos(a), cy + r * math.sin(a), lab))
+        nodes.append((cx + r * math.cos(a), cy + r * math.sin(a), lab, hue))
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="{r+22}" fill="none" stroke="url(#ringgrad)" stroke-width="1.5" stroke-dasharray="2 9" class="spin" opacity=".9"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" class="edge" stroke-dasharray="3 5"/>')
-    for i, (x, y, _) in enumerate(nodes):
+    for i, (x, y, _, hue) in enumerate(nodes):
         b.append(f'<path d="M {cx} {cy} L {x:.1f} {y:.1f}" class="edge"/>')
-        b.append(f'<path d="M {cx} {cy} L {x:.1f} {y:.1f}" class="flow" style="animation-delay:{i*0.64:.2f}s"/>')
-    for i, (x, y, lab) in enumerate(nodes):
-        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" fill="{t["accent"]}" class="pulse" style="animation-delay:{i*0.48:.2f}s"/>')
-        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{t["card"]}" stroke="{t["ink"]}" stroke-width="2"/>')
-        dx = 0 if abs(x - cx) < 5 else (18 if x > cx else -18)
+        b.append(f'<path d="M {cx} {cy} L {x:.1f} {y:.1f}" class="flow" stroke="{t[hue]}" style="animation-delay:{i*0.64:.2f}s"/>')
+    for i, (x, y, lab, hue) in enumerate(nodes):
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="{t[hue]}" class="pulse" style="animation-delay:{i*0.48:.2f}s"/>')
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{t["card"]}" stroke="{t[hue]}" stroke-width="3"/>')
+        dx = 0 if abs(x - cx) < 5 else (26 if x > cx else -26)
         anchor = "middle" if dx == 0 else ("start" if dx > 0 else "end")
-        dy = -16 if y < cy - 60 else (24 if y > cy + 40 else 5)
-        b.append(text(round(x + dx), round(y + dy), lab, "mono sub", 12, 500, anchor))
-    b.append(f'<rect x="{cx-58}" y="{cy-18}" width="116" height="36" rx="6" fill="{t["ink"]}"/>')
-    b.append(text(cx, cy + 5, "orchestrator", "mono", 13, 600, "middle", f'fill="{t["bg"]}"'))
-    b.append(text(cx, 356, "fig. 01 — autonomous lab agent loop (RoboChemist)", "mono faint", 11, 400, "middle"))
-    return svg(w, h, "Aradhya Rahul Pandey — Machine Learning Engineer", "\n".join(b), t)
+        dy = -20 if y < cy - 60 else (26 if y > cy + 40 else 5)
+        b.append(text(round(x + dx), round(y + dy), lab, "mono", 13, 700, anchor, fill(t[hue])))
+    b.append(f'<rect x="{cx-64}" y="{cy-20}" width="128" height="40" rx="8" fill="{t["ink"]}"/>')
+    b.append(f'<rect x="{cx-56}" y="{cy+16}" width="112" height="3" rx="1.5" fill="url(#rainbow)"/>')
+    b.append(text(cx, cy + 4, "orchestrator", "mono", 13, 700, "middle", fill(t["bg"])))
+    b.append(text(cx, 374, "fig. 01 — autonomous lab agent loop (RoboChemist)", "mono faint", 11, 400, "middle"))
+    return svg(w, h, "Aradhya Rahul Pandey — Machine Learning Engineer building autonomous, agentic and multimodal AI systems",
+               "\n".join(b), t, typing_css(widths))
 
 
 # ---------------------------------------------------------------- metrics
 METRICS = [
-    ("91%", "plate-recognition accuracy", "YOLOv8 + EasyOCR · 2,000+ images"),
-    ("−30%", "manual QA effort", "CI/CD · 85% line coverage"),
-    ("2×", "faster study pipeline", "AURA · ~90s → ~45s"),
-    ("25–30", "FPS real-time inference", "EchoMind · up from 5–12"),
+    ("91%", "plate-recognition accuracy", "YOLOv8 + EasyOCR · 2,000+ images", "teal"),
+    ("−30%", "manual QA effort", "CI/CD · 85% line coverage", "coral"),
+    ("2×", "faster study pipeline", "AURA · ~90s → ~45s", "violet"),
+    ("25–30", "FPS real-time inference", "EchoMind · up from 5–12", "pink"),
 ]
 
 
 def metrics(t):
-    w, h = 1280, 168
-    b = [grid(t, w, h)]
+    w, h = 1280, 176
+    b = [defs(t, w, h), backdrop(t, w, h)]
     pad, gap = 24, 16
     cw = (w - 2 * pad - 3 * gap) / 4
-    for i, (big, lab, note) in enumerate(METRICS):
+    for i, (big, lab, note, hue) in enumerate(METRICS):
         x = pad + i * (cw + gap)
-        b.append(f'<rect x="{x:.1f}" y="24" width="{cw:.1f}" height="120" rx="10" fill="{t["card"]}" stroke="{t["line"]}"/>')
-        b.append(f'<rect x="{x:.1f}" y="24" width="4" height="120" rx="2" fill="{t["accent"]}"/>')
-        b.append(text(round(x + 24), 84, big, "sans ink", 44, 700, extra='letter-spacing="-1"'))
-        b.append(text(round(x + 24), 110, lab, "sans sub", 15, 500))
-        b.append(text(round(x + 24), 130, note, "mono faint", 11))
+        c = t[hue]
+        b.append(f'<g class="rise" style="animation-delay:{i*.12:.2f}s">')
+        b.append(f'<rect x="{x:.1f}" y="24" width="{cw:.1f}" height="128" rx="12" fill="{t["card"]}" stroke="{c}" stroke-opacity=".45"/>')
+        b.append(f'<rect x="{x:.1f}" y="24" width="{cw:.1f}" height="128" rx="12" fill="{c}" fill-opacity="{t["tint"]*.6:.3f}"/>')
+        b.append(f'<circle cx="{x+cw-34:.1f}" cy="58" r="40" fill="url(#orb-{hue})"/>')
+        b.append(f'<circle cx="{x+cw-34:.1f}" cy="58" r="5" fill="{c}" class="pulse" style="animation-delay:{i*.5}s"/>')
+        b.append(f'<circle cx="{x+cw-34:.1f}" cy="58" r="3" fill="{c}"/>')
+        b.append(text(round(x + 24), 88, big, "sans", 46, 800, extra=fill(c) + ' letter-spacing="-1.5"'))
+        b.append(text(round(x + 24), 116, lab, "sans ink", 15, 600))
+        b.append(text(round(x + 24), 136, note, "mono faint", 11))
+        b.append('</g>')
     return svg(w, h, "Selected results: " + "; ".join(f"{m[0]} {m[1]}" for m in METRICS), "\n".join(b), t)
 
 
 # ---------------------------------------------------------------- pipeline diagrams
-def box(t, x, y, w, h, title, lines=(), strong=False):
-    fill = t["ink"] if strong else t["card"]
-    stroke = t["ink"] if strong else t["line"]
-    tc = f'fill="{t["bg"]}"' if strong else ""
-    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{fill}" stroke="{stroke}"/>',
-           text(x + 14, y + 26, title, "sans" + ("" if strong else " ink"), 15, 600, extra=tc)]
-    for k, ln in enumerate(lines):
-        out.append(text(x + 14, y + 46 + k * 17, ln, "mono" + ("" if strong else " faint"), 11,
-                        extra=(f'fill="{t["accent_soft"]}"' if strong else "")))
+def box(t, x, y, w, h, title, lines=(), hue="violet", strong=None):
+    c = t[hue]
+    if strong:
+        out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="url(#{strong})"/>',
+               text(x + 16, y + 28, title, "sans", 16, 800, extra='fill="#FFFFFF"')]
+        out += [text(x + 16, y + 49 + k * 17, ln, "mono", 11, 600, extra='fill="#FFFFFF" fill-opacity=".92"')
+                for k, ln in enumerate(lines)]
+        return "\n".join(out)
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{t["card"]}" stroke="{c}" stroke-opacity=".5"/>',
+           f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{c}" fill-opacity="{t["tint"]*.7:.3f}"/>',
+           f'<rect x="{x}" y="{y+12}" width="3" height="{h-24}" rx="1.5" fill="{c}"/>',
+           text(x + 16, y + 26, title, "sans", 15, 700, extra=fill(c))]
+    out += [text(x + 16, y + 46 + k * 17, ln, "mono sub", 11) for k, ln in enumerate(lines)]
     return "\n".join(out)
 
 
-def arrow(t, x1, y1, x2, y2, delay=0.0):
+def arrow(t, x1, y1, x2, y2, hue, delay=0.0):
     mid = (x1 + x2) / 2
     d = f"M {x1} {y1} C {mid} {y1}, {mid} {y2}, {x2} {y2}"
     return (f'<path d="{d}" class="edge"/>'
-            f'<path d="{d}" class="flow" style="animation-delay:{delay:.2f}s"/>'
-            f'<path d="M {x2-7} {y2-5} L {x2} {y2} L {x2-7} {y2+5}" stroke="{t["line"]}" stroke-width="1.5" fill="none"/>')
+            f'<path d="{d}" class="flow" stroke="{t[hue]}" style="animation-delay:{delay:.2f}s"/>'
+            f'<path d="M {x2-7} {y2-5} L {x2} {y2} L {x2-7} {y2+5}" stroke="{t[hue]}" stroke-width="2" fill="none" stroke-linecap="round"/>')
 
 
-def header(t, w, fig, name, tagline):
+def header(t, fig, name, tagline, hue):
     return "\n".join([
-        text(32, 44, fig, "mono faint", 12, 500, extra='letter-spacing="1.5"'),
-        text(32, 78, name, "sans ink", 26, 700, extra='letter-spacing="-.5"'),
-        text(32, 102, tagline, "sans sub", 15),
+        f'<rect x="32" y="30" width="{len(fig)*8.2+26:.0f}" height="24" rx="12" fill="{t[hue]}" fill-opacity="{t["tint"]}"/>',
+        text(45, 46, fig, "mono", 11, 700, extra=fill(t[hue]) + ' letter-spacing="1.5"'),
+        text(32, 90, name, "sans ink", 28, 800, extra='letter-spacing="-.6"'),
+        text(32, 114, tagline, "sans sub", 15),
     ])
 
 
 def aura(t):
-    w, h = 1280, 360
-    b = [grid(t, w, h), header(t, w, "FIG. 02 — AURA", "AURA · AI study assistant",
-                                "Raw PDF in, seven structured study artifacts out, in under 15 seconds.")]
-    Y = 150
-    b.append(box(t, 32, Y + 40, 150, 80, "PDF", ["raw lecture notes"]))
-    b.append(box(t, 230, Y + 40, 210, 80, "Chunker", ["custom windows that fit", "BART's 1,024-token limit"]))
-    b.append(box(t, 490, Y - 10, 240, 80, "Local GPU", ["bart-large-cnn", "flan-t5-base (fine-tuned)"]))
-    b.append(box(t, 490, Y + 90, 240, 80, "Cloud LLM", ["concurrent via 3-thread", "ThreadPoolExecutor"]))
-    b.append(box(t, 780, Y + 40, 200, 80, "Recombine", ["beam-search merge", "of chunk outputs"]))
-    b.append(box(t, 1030, Y + 20, 218, 120, "7 artifacts", ["summaries · MCQs", "flashcards · flowcharts", "+ 3 more", "ROUGE up to +15%"], strong=True))
-    b.append(arrow(t, 182, Y + 80, 230, Y + 80, 0))
-    b.append(arrow(t, 440, Y + 80, 490, Y + 30, .4))
-    b.append(arrow(t, 440, Y + 80, 490, Y + 130, .6))
-    b.append(arrow(t, 730, Y + 30, 780, Y + 80, 1.0))
-    b.append(arrow(t, 730, Y + 130, 780, Y + 80, 1.2))
-    b.append(arrow(t, 980, Y + 80, 1030, Y + 80, 1.6))
-    b.append(text(610, Y + 160 + 30, "parallel · ~90s → ~45s", "mono acc", 12, 600, "middle"))
+    w, h = 1280, 372
+    b = [defs(t, w, h), backdrop(t, w, h, [("violet", 1160, 80, 260), ("teal", 600, 400, 260)]),
+         header(t, "FIG. 02 — AURA", "AURA · AI study assistant",
+                "Raw PDF in, seven structured study artifacts out, in under 15 seconds.", "violet")]
+    Y = 160
+    b.append(box(t, 32, Y + 40, 150, 80, "PDF", ["raw lecture notes"], "amber"))
+    b.append(box(t, 230, Y + 40, 210, 80, "Chunker", ["custom windows that fit", "BART's 1,024-token limit"], "pink"))
+    b.append(box(t, 490, Y - 10, 240, 80, "Local GPU", ["bart-large-cnn", "flan-t5-base (fine-tuned)"], "teal"))
+    b.append(box(t, 490, Y + 90, 240, 80, "Cloud LLM", ["concurrent via 3-thread", "ThreadPoolExecutor"], "violet"))
+    b.append(box(t, 780, Y + 40, 200, 80, "Recombine", ["beam-search merge", "of chunk outputs"], "coral"))
+    b.append(box(t, 1030, Y + 18, 218, 124, "7 artifacts", ["summaries · MCQs", "flashcards · flowcharts", "+ 3 more", "ROUGE up to +15%"], strong="h-violet-coral"))
+    b.append(arrow(t, 182, Y + 80, 230, Y + 80, "amber", 0))
+    b.append(arrow(t, 440, Y + 80, 490, Y + 30, "teal", .4))
+    b.append(arrow(t, 440, Y + 80, 490, Y + 130, "violet", .6))
+    b.append(arrow(t, 730, Y + 30, 780, Y + 80, "teal", 1.0))
+    b.append(arrow(t, 730, Y + 130, 780, Y + 80, "violet", 1.2))
+    b.append(arrow(t, 980, Y + 80, 1030, Y + 80, "coral", 1.6))
+    b.append(f'<rect x="520" y="{Y+180}" width="180" height="22" rx="11" fill="{t["teal"]}" fill-opacity="{t["tint"]}"/>')
+    b.append(text(610, Y + 195, "parallel · ~90s → ~45s", "mono", 11, 700, "middle", fill(t["teal"])))
     return svg(w, h, "AURA pipeline: PDF, chunker, local and cloud models in parallel, recombination, seven study artifacts",
                "\n".join(b), t)
 
 
 def echomind(t):
-    w, h = 1280, 360
-    b = [grid(t, w, h), header(t, w, "FIG. 03 — ECHOMIND", "EchoMind · multimodal emotion intelligence",
-                                "Text, face and voice signals fused in real time into one emotional read.")]
-    Y = 140
-    b.append(box(t, 32, Y, 280, 62, "Text", ["RoBERTa · GoEmotions 58K · F1 ≥ 0.65"]))
-    b.append(box(t, 32, Y + 76, 280, 62, "Face", ["webcam · async thread · 25–30 FPS"]))
-    b.append(box(t, 32, Y + 152, 280, 62, "Audio", ["speech signal features"]))
-    b.append(box(t, 440, Y + 56, 260, 102, "Late fusion", ["weighted text / face / audio", "user-adjustable weights"], strong=True))
-    b.append(box(t, 820, Y + 66, 170, 82, "FastAPI", ["serving layer"]))
-    b.append(box(t, 1060, Y + 66, 188, 82, "Emotion", ["live prediction"]))
-    for k in range(3):
-        b.append(arrow(t, 312, Y + 31 + k * 76, 440, Y + 107, k * .3))
-    b.append(arrow(t, 700, Y + 107, 820, Y + 107, 1.0))
-    b.append(arrow(t, 990, Y + 107, 1060, Y + 107, 1.4))
-    b.append(text(570, Y + 186, "text model published on Hugging Face Hub", "mono acc", 12, 600, "middle"))
+    w, h = 1280, 372
+    b = [defs(t, w, h), backdrop(t, w, h, [("pink", 1180, 320, 260), ("violet", 560, 60, 240)]),
+         header(t, "FIG. 03 — ECHOMIND", "EchoMind · multimodal emotion intelligence",
+                "Text, face and voice signals fused in real time into one emotional read.", "pink")]
+    Y = 146
+    b.append(box(t, 32, Y, 300, 62, "Text", ["RoBERTa · GoEmotions 58K · F1 ≥ 0.65"], "violet"))
+    b.append(box(t, 32, Y + 76, 300, 62, "Face", ["webcam · async thread · 25–30 FPS"], "teal"))
+    b.append(box(t, 32, Y + 152, 300, 62, "Audio", ["speech signal features"], "amber"))
+    b.append(box(t, 440, Y + 56, 260, 102, "Late fusion", ["weighted text / face / audio", "user-adjustable weights"], strong="h-violet-pink"))
+    b.append(box(t, 820, Y + 66, 170, 82, "FastAPI", ["serving layer"], "teal"))
+    b.append(box(t, 1060, Y + 66, 188, 82, "Emotion", ["live prediction"], "pink"))
+    for k, hue in enumerate(["violet", "teal", "amber"]):
+        b.append(arrow(t, 332, Y + 31 + k * 76, 440, Y + 107, hue, k * .3))
+    b.append(arrow(t, 700, Y + 107, 820, Y + 107, "pink", 1.0))
+    b.append(arrow(t, 990, Y + 107, 1060, Y + 107, "pink", 1.4))
+    b.append(f'<rect x="410" y="{Y+172}" width="320" height="22" rx="11" fill="{t["violet"]}" fill-opacity="{t["tint"]}"/>')
+    b.append(text(570, Y + 187, "text model published on Hugging Face Hub", "mono", 11, 700, "middle", fill(t["violet"])))
     return svg(w, h, "EchoMind architecture: text, face and audio models feed a weighted late-fusion layer served by FastAPI",
                "\n".join(b), t)
 
 
+# ---------------------------------------------------------------- skills board
+SKILLS = [
+    ("LANGUAGES", "coral", ["Python", "C++", "SQL"]),
+    ("ML & AI", "violet", ["PyTorch", "Hugging Face Transformers", "LLM fine-tuning", "RAG", "LangGraph", "MCP", "OpenAI API"]),
+    ("VISION & AUDIO", "teal", ["YOLOv8", "EasyOCR", "Multimodal fusion"]),
+    ("BACKEND & DATA", "amber", ["FastAPI", "Pandas", "Streamlit"]),
+    ("CLOUD & DEVOPS", "pink", ["AWS SageMaker", "AWS Bedrock", "Docker", "GitHub Actions", "SonarQube", "pytest"]),
+]
+
+
+def skills(t):
+    w = 1280
+    row_h, top = 58, 28
+    h = top * 2 + row_h * len(SKILLS) - 14
+    b = [defs(t, w, h), backdrop(t, w, h, [("violet", 1100, 0, 280), ("amber", 200, h, 240)])]
+    for r, (label, hue, items) in enumerate(SKILLS):
+        y = top + r * row_h
+        c = t[hue]
+        b.append(f'<g class="rise" style="animation-delay:{r*.1:.1f}s">')
+        b.append(f'<circle cx="44" cy="{y+22}" r="5" fill="{c}"/>')
+        b.append(text(60, y + 27, label, "mono", 12, 700, extra=fill(c) + ' letter-spacing="1.5"'))
+        x = 240
+        for it in items:
+            cwid = len(it) * 7.8 + 28
+            b.append(f'<rect x="{x}" y="{y+5}" width="{cwid:.0f}" height="34" rx="17" fill="{c}" fill-opacity="{t["tint"]:.2f}" stroke="{c}" stroke-opacity=".45"/>')
+            b.append(text(round(x + cwid / 2), y + 27, it, "mono", 13, 600, "middle", fill(t["ink"])))
+            x += cwid + 10
+        b.append('</g>')
+        if r < len(SKILLS) - 1:
+            b.append(f'<path d="M 32 {y+row_h-7} H {w-32}" stroke="{t["line"]}" stroke-dasharray="2 6"/>')
+    alt = "Skills — " + "; ".join(f"{l.title()}: {', '.join(i)}" for l, _, i in SKILLS)
+    return svg(w, h, alt, "\n".join(b), t)
+
+
+# ---------------------------------------------------------------- divider
+def divider(t):
+    w, h = 1280, 28
+    b = [f'<defs><linearGradient id="dv" x1="0" y1="0" x2="1" y2="0">'
+         f'<stop offset="0" stop-color="{t["violet"]}" stop-opacity="0"/><stop offset=".2" stop-color="{t["violet"]}"/>'
+         f'<stop offset=".45" stop-color="{t["coral"]}"/><stop offset=".7" stop-color="{t["amber"]}"/>'
+         f'<stop offset=".85" stop-color="{t["teal"]}"/><stop offset="1" stop-color="{t["teal"]}" stop-opacity="0"/></linearGradient>'
+         f'<linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+         f'<stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>',
+         f'<rect x="0" y="13" width="{w}" height="2" rx="1" fill="url(#dv)"/>',
+         f'<rect x="-160" y="12" width="160" height="4" rx="2" fill="url(#glint)" class="glide"/>']
+    for i, c in enumerate(["violet", "coral", "amber", "teal"]):
+        x = w / 2 - 36 + i * 24
+        b.append(f'<rect x="{x-4}" y="10" width="8" height="8" rx="2" fill="{t[c]}" transform="rotate(45 {x} 14)"/>')
+    css = (f"  .glide {{ animation: glide 5s cubic-bezier(.6,0,.4,1) infinite; }}\n"
+           f"  @keyframes glide {{ from {{ transform: translateX(0); }} to {{ transform: translateX({w+160}px); }} }}\n"
+           f"  @media (prefers-reduced-motion: reduce) {{ .glide {{ animation: none; opacity: 0; }} }}")
+    return svg(w, h, "", "\n".join(b), t, css)
+
+
+# ---------------------------------------------------------------- pill buttons
+PILLS = {  # file id: (label, hue, glyph)
+    "about": ("About", "violet", "↓"),
+    "experience": ("Experience", "coral", "↓"),
+    "projects": ("Projects", "teal", "↓"),
+    "skills": ("Skills", "amber", "↓"),
+    "linkedin": ("LinkedIn", "violet", "↗"),
+    "email": ("Email", "coral", "↗"),
+    "github": ("GitHub", "teal", "↗"),
+}
+
+
+def pill(t, label, hue, glyph):
+    c = t[hue]
+    w, h = int(len(label) * 9.2 + 90), 44
+    b = [f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{(h-2)/2}" fill="{t["card"]}" stroke="{c}" stroke-opacity=".6"/>',
+         f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{(h-2)/2}" fill="{c}" fill-opacity="{t["tint"]:.2f}"/>',
+         f'<circle cx="24" cy="22" r="9" fill="{c}" class="pulse"/>',
+         f'<circle cx="24" cy="22" r="4.5" fill="{c}"/>',
+         text(42, 27, label.upper(), "mono", 13, 700, extra=fill(t["ink"]) + ' letter-spacing="1.2"'),
+         text(w - 24, 28, glyph, "sans", 16, 700, "middle", fill(c))]
+    return svg(w, h, label, "\n".join(b), t)
+
+
 def main():
-    for name, fn in [("banner", banner), ("metrics", metrics), ("aura", aura), ("echomind", echomind)]:
-        for theme, t in THEMES.items():
+    for f in OUT.glob("*.svg"):
+        f.unlink()
+    jobs = [("banner", banner), ("metrics", metrics), ("aura", aura), ("echomind", echomind),
+            ("skills", skills), ("divider", divider)]
+    for theme, t in THEMES.items():
+        for name, fn in jobs:
             (OUT / f"{name}-{theme}.svg").write_text(fn(t), encoding="utf-8")
+        for pid, (label, hue, glyph) in PILLS.items():
+            (OUT / f"pill-{pid}-{theme}.svg").write_text(pill(t, label, hue, glyph), encoding="utf-8")
     print("wrote", len(list(OUT.glob("*.svg"))), "SVGs to", OUT)
 
 
