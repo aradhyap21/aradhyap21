@@ -1,10 +1,9 @@
 <div align="center">
 
-# Aradhya Rahul Pandey
-
-**Machine Learning Engineer · Computer Science Undergraduate**
-
-Building autonomous, agentic, and multimodal AI systems — from model fine-tuning to production deployment.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="Aradhya Rahul Pandey — Machine Learning Engineer building autonomous, agentic and multimodal AI systems" width="100%">
+</picture>
 
 <a href="https://www.linkedin.com/in/aradhya-rahul-pandey-788790301"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="mailto:arp21092005@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
@@ -22,6 +21,11 @@ I'm a Computer Science & Engineering undergraduate at **SRM Institute of Science
 - **Focus areas:** LLMs, Retrieval-Augmented Generation, agentic workflows (LangGraph, MCP), multimodal ML
 - **Certified:** AWS Machine Learning Engineer – Associate · AWS AI Practitioner
 - **Education:** B.Tech, CSE (Software Engineering) · CGPA 8.5/10 · Expected May 2027
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg">
+  <img src="assets/metrics-light.svg" alt="Selected results: 91% plate-recognition accuracy, 30% less manual QA effort, 2x faster study pipeline, 25–30 FPS real-time inference" width="100%">
+</picture>
 
 ---
 
@@ -63,6 +67,11 @@ I'm a Computer Science & Engineering undergraduate at **SRM Institute of Science
 ### AURA — AI-Powered Academic Study Assistant
 `Python` `BART` `FLAN-T5` `Hugging Face` `Hybrid LLM Pipeline`
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/aura-dark.svg">
+  <img src="assets/aura-light.svg" alt="AURA pipeline: PDF, chunker, local and cloud models in parallel, recombination, seven study artifacts" width="100%">
+</picture>
+
 A hybrid local + cloud LLM pipeline that converts raw PDFs into seven structured study artifacts — summaries, MCQs, flashcards, flowcharts, and more — in under 15 seconds.
 
 - Fine-tuned `bart-large-cnn` and `flan-t5-base`, improving ROUGE-1/2/L by up to **15%** over baseline.
@@ -71,6 +80,11 @@ A hybrid local + cloud LLM pipeline that converts raw PDFs into seven structured
 
 ### EchoMind — Multimodal Emotion Intelligence System
 `Python` `RoBERTa` `FastAPI` `Computer Vision` `Audio ML`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/echomind-dark.svg">
+  <img src="assets/echomind-light.svg" alt="EchoMind architecture: text, face and audio models feed a weighted late-fusion layer served by FastAPI" width="100%">
+</picture>
 
 A real-time emotion recognition system that fuses text, facial, and audio signals.
 
@@ -91,11 +105,17 @@ A real-time emotion recognition system that fuses text, facial, and audio signal
 
 ## GitHub Activity
 
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=aradhyap21&theme=github-compact&hide_border=true&area=true" alt="Contribution activity graph" width="100%"/>
-  <br/><br/>
-  <img src="https://streak-stats.demolab.com/?user=aradhyap21&theme=default&hide_border=true" alt="GitHub streak statistics"/>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=aradhyap21&bg_color=0E1116&color=A3A9B3&title_color=ECEEF1&line=FF6A3D&point=ECEEF1&area_color=FF6A3D&area=true&hide_border=true&custom_title=Contributions">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=aradhyap21&bg_color=F7F5F0&color=55585E&title_color=15171A&line=E8461E&point=15171A&area_color=E8461E&area=true&hide_border=true&custom_title=Contributions" alt="Contribution activity graph" width="100%">
+</picture>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=aradhyap21&hide_border=true&background=0E1116&stroke=2C3542&ring=FF6A3D&fire=FF6A3D&currStreakNum=ECEEF1&sideNums=ECEEF1&currStreakLabel=FF6A3D&sideLabels=A3A9B3&dates=A3A9B3">
+  <img src="https://streak-stats.demolab.com/?user=aradhyap21&hide_border=true&background=F7F5F0&stroke=C9C3B6&ring=E8461E&fire=E8461E&currStreakNum=15171A&sideNums=15171A&currStreakLabel=E8461E&sideLabels=55585E&dates=55585E" alt="GitHub streak statistics">
+</picture>
+</p>
 
 ---
 
