@@ -381,12 +381,68 @@ def engram(t):
                "\n".join(b), t)
 
 
+ASQL_RULES = [  # (id, short name, severity)
+    ("AP-01", "SELECT *", "HIGH"), ("AP-02", "non-sargable WHERE", "HIGH"),
+    ("AP-03", "cartesian join", "CRITICAL"), ("AP-04", "leading % wildcard", "CRITICAL"),
+    ("AP-05", "IN-subquery", "MEDIUM"), ("AP-06", "UNION without ALL", "LOW"),
+]
+SEVERITY_HUE = {"CRITICAL": "coral", "HIGH": "amber", "MEDIUM": "violet", "LOW": "teal"}
+
+
+def asql(t):
+    w, h = 1280, 470
+    b = [defs(t, w, h, extra=(f'<linearGradient id="h-coral-pink" x1="0" y1="0" x2="1" y2="0">'
+                              f'<stop offset="0" stop-color="{t["coral"]}"/><stop offset="1" stop-color="{t["pink"]}"/></linearGradient>')),
+         backdrop(t, w, h, [("coral", 1180, 90, 280), ("violet", 420, 470, 260)]),
+         header(t, "FIG. 05 — ASQL", "ASQL · SQL anti-pattern engine",
+                "Like ESLint for SQL: deterministic AST analysis that flags, explains and rewrites slow queries. No ML, no hallucinations.", "coral")]
+    Y = 166
+    b.append(box(t, 32, Y + 10, 150, 80, "SQL files", ["a folder of *.sql", "any encoding"], "amber"))
+    b.append(box(t, 220, Y + 10, 216, 80, "Parser", ["sqlglot → AST", "isolates syntax errors"], "violet"))
+    b.append(box(t, 474, Y + 10, 196, 80, "Rule engine", ["6 deterministic rules", "exact file + line"], "coral"))
+    b.append(box(t, 708, Y - 14, 238, 76, "Flag + rewrite", ["severity + inline markers", "AST rewrite for every rule"], "pink"))
+    b.append(box(t, 708, Y + 76, 238, 76, "Cost proxy", ["SQLite EXPLAIN QUERY PLAN", "full scan vs index used"], "teal"))
+    b.append(box(t, 984, Y - 14, 264, 166, "Reports", ["terminal summary table", "schema-validated findings.json", "interactive HTML dashboard", "side-by-side original vs fix", "Three.js · Chart.js"], strong="h-coral-pink"))
+    b.append(arrow(t, 182, Y + 50, 220, Y + 50, "amber", 0))
+    b.append(arrow(t, 436, Y + 50, 474, Y + 50, "violet", .4))
+    b.append(arrow(t, 670, Y + 50, 708, Y + 24, "pink", .8))
+    b.append(arrow(t, 670, Y + 50, 708, Y + 114, "teal", 1.0))
+    b.append(arrow(t, 946, Y + 24, 984, Y + 24, "pink", 1.3))
+    b.append(arrow(t, 946, Y + 114, 984, Y + 114, "teal", 1.5))
+    # rules strip
+    R = 364
+    b.append(text(32, R - 14, "RULES", "mono faint", 11, 700, extra='letter-spacing="1.5"'))
+    lx = 1248
+    for sev in ["LOW", "MEDIUM", "HIGH", "CRITICAL"]:
+        lw = len(sev) * 6.6 + 22
+        lx -= lw
+        b.append(f'<circle cx="{lx+5:.0f}" cy="{R-18}" r="4" fill="{t[SEVERITY_HUE[sev]]}"/>')
+        b.append(text(round(lx + 14), R - 14, sev, "mono faint", 11, 700))
+        lx -= 8
+    x = 32
+    gap = 10
+    widths = [len(f"{i} {n}") * 6.9 + 30 for i, n, _ in ASQL_RULES]
+    scale = (w - 64 - gap * (len(widths) - 1)) / sum(widths)
+    for (rid, name, sev), cw in zip(ASQL_RULES, widths):
+        cw *= scale
+        c = t[SEVERITY_HUE[sev]]
+        b.append(f'<rect x="{x:.1f}" y="{R-4}" width="{cw:.1f}" height="34" rx="17" fill="{c}" fill-opacity="{t["tint"]:.2f}" stroke="{c}" stroke-opacity=".5"/>')
+        b.append(f'<text x="{x + cw/2:.1f}" y="{R+17}" class="mono" font-size="12" font-weight="700" text-anchor="middle">'
+                 f'<tspan fill="{c}">{rid}</tspan><tspan fill="{t["ink"]}" font-weight="500"> {escape(name)}</tspan></text>')
+        x += cw + gap
+    b.append(text(32, R + 72, "77 tests · 89% engine coverage · 2,600+ benchmark files scanned: Spider, BIRD, TPC-H, Join Order Benchmark and more",
+                  "mono sub", 11, 500))
+    return svg(w, h, "ASQL architecture: SQL files are parsed into ASTs, checked by six deterministic anti-pattern rules, "
+               "flagged with severity and rewritten, cost-checked with SQLite EXPLAIN, and reported as terminal output, JSON and an HTML dashboard",
+               "\n".join(b), t)
+
+
 # ---------------------------------------------------------------- skills board
 SKILLS = [
     ("LANGUAGES", "coral", ["Python", "C++", "SQL"]),
     ("ML & AI", "violet", ["PyTorch", "Hugging Face Transformers", "LLM fine-tuning", "RAG", "LangGraph", "MCP", "OpenAI API"]),
     ("VISION & AUDIO", "teal", ["YOLOv8", "EasyOCR", "Multimodal fusion"]),
-    ("BACKEND & DATA", "amber", ["FastAPI", "PostgreSQL", "SQLite", "Pandas", "Streamlit"]),
+    ("BACKEND & DATA", "amber", ["FastAPI", "PostgreSQL", "SQLite", "sqlglot", "Pandas", "Streamlit"]),
     ("CLOUD & DEVOPS", "pink", ["AWS SageMaker", "AWS Bedrock", "Docker", "GitHub Actions", "SonarQube", "pytest", "NVIDIA NIM"]),
 ]
 
@@ -462,7 +518,7 @@ def pill(t, label, hue, glyph):
 def main():
     for f in OUT.glob("*.svg"):
         f.unlink()
-    jobs = [("banner", banner), ("metrics", metrics), ("aura", aura), ("echomind", echomind), ("engram", engram),
+    jobs = [("banner", banner), ("metrics", metrics), ("aura", aura), ("echomind", echomind), ("engram", engram), ("asql", asql),
             ("skills", skills), ("divider", divider)]
     for theme, t in THEMES.items():
         for name, fn in jobs:

@@ -90,6 +90,24 @@ I'm a Computer Science & Engineering undergraduate at **SRM Institute of Science
 
 </details>
 
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/asql-dark.svg"><img src="assets/asql-light.svg" alt="ASQL architecture: SQL files are parsed into ASTs, checked by six deterministic anti-pattern rules, flagged with severity and rewritten, cost-checked with SQLite EXPLAIN, and reported as terminal output, JSON and an HTML dashboard" width="100%"></picture>
+
+**[ASQL](https://github.com/aradhyap21/ASQ-) — SQL anti-pattern detection engine.** Like ESLint for SQL: point it at a folder of queries and it deterministically flags anti-patterns with exact file and line numbers, explains why they hurt performance, and generates an executable rewrite for each one.
+
+<details>
+<summary><b>Engineering highlights</b> · Python · sqlglot · Static analysis · SQLite · Three.js</summary>
+<br>
+
+- Parses SQL into abstract syntax trees with `sqlglot` — grammar-level analysis instead of ML, so findings are deterministic with no hallucinations.
+- Six anti-pattern rules (`SELECT *`, non-sargable predicates, cartesian joins, leading wildcards, unnecessary `IN` subqueries, `UNION` without `ALL`), each with a severity from `CRITICAL` to `LOW` and syntax-valid inline annotations.
+- AST-based rewriter produces an alternative query for every rule; a SQLite `EXPLAIN QUERY PLAN` cost proxy separates full table scans from index use.
+- Outputs a terminal summary, schema-validated `findings.json`, and an interactive HTML dashboard (Three.js, Chart.js) with filters and side-by-side original vs. rewritten code.
+- 77 unit and integration tests at 89% engine coverage; stress-tested on 2,600+ benchmark files from Spider, BIRD, TPC-H and the Join Order Benchmark.
+
+</details>
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" alt="" width="100%" aria-hidden="true"></picture></p>
 
 ## Skills
