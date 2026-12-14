@@ -21,72 +21,89 @@
   @keyframes ty0 {
     0% { transform: scaleX(0); }
     0.00% { transform: scaleX(0); animation-timing-function: steps(25, end); }
-    7.50% { transform: scaleX(1); }
-    20.00% { transform: scaleX(1); animation-timing-function: steps(25, end); }
-    22.50% { transform: scaleX(0); }
+    6.00% { transform: scaleX(1); }
+    16.00% { transform: scaleX(1); animation-timing-function: steps(25, end); }
+    18.00% { transform: scaleX(0); }
     100% { transform: scaleX(0); } }
-  .ty0 { transform-box: fill-box; transform-origin: 0 0; animation: ty0 16s infinite; }
+  .ty0 { transform-box: fill-box; transform-origin: 0 0; animation: ty0 20s infinite; }
   @keyframes cu0 {
     0% { opacity: 0; transform: translateX(0); } 
     0.00% { opacity: 1; transform: translateX(0); animation-timing-function: steps(25, end); }
-    7.50% { opacity: 1; transform: translateX(330.0px); }
-    20.00% { opacity: 1; transform: translateX(330.0px); animation-timing-function: steps(25, end); }
-    22.50% { opacity: 1; transform: translateX(0); }
-    22.51% { opacity: 0; }
+    6.00% { opacity: 1; transform: translateX(330.0px); }
+    16.00% { opacity: 1; transform: translateX(330.0px); animation-timing-function: steps(25, end); }
+    18.00% { opacity: 1; transform: translateX(0); }
+    18.01% { opacity: 0; }
     100% { opacity: 0; } }
-  .cu0 { opacity: 0; animation: cu0 16s infinite; }
+  .cu0 { opacity: 0; animation: cu0 20s infinite; }
   @keyframes ty1 {
     0% { transform: scaleX(0); }
-    25.00% { transform: scaleX(0); animation-timing-function: steps(29, end); }
-    32.50% { transform: scaleX(1); }
-    45.00% { transform: scaleX(1); animation-timing-function: steps(29, end); }
-    47.50% { transform: scaleX(0); }
+    20.00% { transform: scaleX(0); animation-timing-function: steps(29, end); }
+    26.00% { transform: scaleX(1); }
+    36.00% { transform: scaleX(1); animation-timing-function: steps(29, end); }
+    38.00% { transform: scaleX(0); }
     100% { transform: scaleX(0); } }
-  .ty1 { transform-box: fill-box; transform-origin: 0 0; animation: ty1 16s infinite; }
+  .ty1 { transform-box: fill-box; transform-origin: 0 0; animation: ty1 20s infinite; }
   @keyframes cu1 {
-    0% { opacity: 0; transform: translateX(0); } 24.99% { opacity: 0; }
-    25.00% { opacity: 1; transform: translateX(0); animation-timing-function: steps(29, end); }
-    32.50% { opacity: 1; transform: translateX(382.8px); }
-    45.00% { opacity: 1; transform: translateX(382.8px); animation-timing-function: steps(29, end); }
-    47.50% { opacity: 1; transform: translateX(0); }
-    47.51% { opacity: 0; }
+    0% { opacity: 0; transform: translateX(0); } 19.99% { opacity: 0; }
+    20.00% { opacity: 1; transform: translateX(0); animation-timing-function: steps(29, end); }
+    26.00% { opacity: 1; transform: translateX(382.8px); }
+    36.00% { opacity: 1; transform: translateX(382.8px); animation-timing-function: steps(29, end); }
+    38.00% { opacity: 1; transform: translateX(0); }
+    38.01% { opacity: 0; }
     100% { opacity: 0; } }
-  .cu1 { opacity: 0; animation: cu1 16s infinite; }
+  .cu1 { opacity: 0; animation: cu1 20s infinite; }
   @keyframes ty2 {
     0% { transform: scaleX(0); }
-    50.00% { transform: scaleX(0); animation-timing-function: steps(28, end); }
-    57.50% { transform: scaleX(1); }
-    70.00% { transform: scaleX(1); animation-timing-function: steps(28, end); }
-    72.50% { transform: scaleX(0); }
+    40.00% { transform: scaleX(0); animation-timing-function: steps(28, end); }
+    46.00% { transform: scaleX(1); }
+    56.00% { transform: scaleX(1); animation-timing-function: steps(28, end); }
+    58.00% { transform: scaleX(0); }
     100% { transform: scaleX(0); } }
-  .ty2 { transform-box: fill-box; transform-origin: 0 0; animation: ty2 16s infinite; }
+  .ty2 { transform-box: fill-box; transform-origin: 0 0; animation: ty2 20s infinite; }
   @keyframes cu2 {
-    0% { opacity: 0; transform: translateX(0); } 49.99% { opacity: 0; }
-    50.00% { opacity: 1; transform: translateX(0); animation-timing-function: steps(28, end); }
-    57.50% { opacity: 1; transform: translateX(369.6px); }
-    70.00% { opacity: 1; transform: translateX(369.6px); animation-timing-function: steps(28, end); }
-    72.50% { opacity: 1; transform: translateX(0); }
-    72.51% { opacity: 0; }
+    0% { opacity: 0; transform: translateX(0); } 39.99% { opacity: 0; }
+    40.00% { opacity: 1; transform: translateX(0); animation-timing-function: steps(28, end); }
+    46.00% { opacity: 1; transform: translateX(369.6px); }
+    56.00% { opacity: 1; transform: translateX(369.6px); animation-timing-function: steps(28, end); }
+    58.00% { opacity: 1; transform: translateX(0); }
+    58.01% { opacity: 0; }
     100% { opacity: 0; } }
-  .cu2 { opacity: 0; animation: cu2 16s infinite; }
+  .cu2 { opacity: 0; animation: cu2 20s infinite; }
   @keyframes ty3 {
     0% { transform: scaleX(0); }
-    75.00% { transform: scaleX(0); animation-timing-function: steps(23, end); }
-    82.50% { transform: scaleX(1); }
-    95.00% { transform: scaleX(1); animation-timing-function: steps(23, end); }
-    97.50% { transform: scaleX(0); }
+    60.00% { transform: scaleX(0); animation-timing-function: steps(23, end); }
+    66.00% { transform: scaleX(1); }
+    76.00% { transform: scaleX(1); animation-timing-function: steps(23, end); }
+    78.00% { transform: scaleX(0); }
     100% { transform: scaleX(0); } }
-  .ty3 { transform-box: fill-box; transform-origin: 0 0; animation: ty3 16s infinite; }
+  .ty3 { transform-box: fill-box; transform-origin: 0 0; animation: ty3 20s infinite; }
   @keyframes cu3 {
-    0% { opacity: 0; transform: translateX(0); } 74.99% { opacity: 0; }
-    75.00% { opacity: 1; transform: translateX(0); animation-timing-function: steps(23, end); }
-    82.50% { opacity: 1; transform: translateX(303.6px); }
-    95.00% { opacity: 1; transform: translateX(303.6px); animation-timing-function: steps(23, end); }
-    97.50% { opacity: 1; transform: translateX(0); }
-    97.51% { opacity: 0; }
+    0% { opacity: 0; transform: translateX(0); } 59.99% { opacity: 0; }
+    60.00% { opacity: 1; transform: translateX(0); animation-timing-function: steps(23, end); }
+    66.00% { opacity: 1; transform: translateX(303.6px); }
+    76.00% { opacity: 1; transform: translateX(303.6px); animation-timing-function: steps(23, end); }
+    78.00% { opacity: 1; transform: translateX(0); }
+    78.01% { opacity: 0; }
     100% { opacity: 0; } }
-  .cu3 { opacity: 0; animation: cu3 16s infinite; }
-  @media (prefers-reduced-motion: reduce) { .ty0, .ty1, .ty2, .ty3, .cu0, .cu1, .cu2, .cu3 { animation: none !important; } .ty1 { transform: scaleX(0); } .ty2 { transform: scaleX(0); } .ty3 { transform: scaleX(0); } }
+  .cu3 { opacity: 0; animation: cu3 20s infinite; }
+  @keyframes ty4 {
+    0% { transform: scaleX(0); }
+    80.00% { transform: scaleX(0); animation-timing-function: steps(19, end); }
+    86.00% { transform: scaleX(1); }
+    96.00% { transform: scaleX(1); animation-timing-function: steps(19, end); }
+    98.00% { transform: scaleX(0); }
+    100% { transform: scaleX(0); } }
+  .ty4 { transform-box: fill-box; transform-origin: 0 0; animation: ty4 20s infinite; }
+  @keyframes cu4 {
+    0% { opacity: 0; transform: translateX(0); } 79.99% { opacity: 0; }
+    80.00% { opacity: 1; transform: translateX(0); animation-timing-function: steps(19, end); }
+    86.00% { opacity: 1; transform: translateX(250.8px); }
+    96.00% { opacity: 1; transform: translateX(250.8px); animation-timing-function: steps(19, end); }
+    98.00% { opacity: 1; transform: translateX(0); }
+    98.01% { opacity: 0; }
+    100% { opacity: 0; } }
+  .cu4 { opacity: 0; animation: cu4 20s infinite; }
+  @media (prefers-reduced-motion: reduce) { .ty0, .ty1, .ty2, .ty3, .ty4, .cu0, .cu1, .cu2, .cu3, .cu4 { animation: none !important; } .ty1 { transform: scaleX(0); } .ty2 { transform: scaleX(0); } .ty3 { transform: scaleX(0); } .ty4 { transform: scaleX(0); } }
   @media (prefers-reduced-motion: reduce) {
     .flow, .pulse, .rise, .spin, .drift { animation: none; }
     .flow { stroke-dasharray: none; opacity: .4; }
@@ -101,7 +118,7 @@
     <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#1C2330" stroke-width="1"/>
   </pattern>
   <clipPath id="frame"><rect width="1280" height="400" rx="16"/></clipPath>
-  <linearGradient id="h-violet-coral" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9D8CFF"/><stop offset="1" stop-color="#FF6A3D"/></linearGradient><linearGradient id="h-violet-pink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9D8CFF"/><stop offset="1" stop-color="#FF5C8A"/></linearGradient><linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9D8CFF"/><stop offset=".35" stop-color="#FF6A3D"/><stop offset=".65" stop-color="#FFB547"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient><radialGradient id="orb-violet"><stop offset="0" stop-color="#9D8CFF" stop-opacity="0.3"/><stop offset="1" stop-color="#9D8CFF" stop-opacity="0"/></radialGradient><radialGradient id="orb-coral"><stop offset="0" stop-color="#FF6A3D" stop-opacity="0.3"/><stop offset="1" stop-color="#FF6A3D" stop-opacity="0"/></radialGradient><radialGradient id="orb-teal"><stop offset="0" stop-color="#2DD4BF" stop-opacity="0.3"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient><radialGradient id="orb-amber"><stop offset="0" stop-color="#FFB547" stop-opacity="0.3"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient><radialGradient id="orb-pink"><stop offset="0" stop-color="#FF5C8A" stop-opacity="0.3"/><stop offset="1" stop-color="#FF5C8A" stop-opacity="0"/></radialGradient><clipPath id="tc0"><rect class="ty0" x="56" y="270" width="332.0" height="30"/></clipPath><clipPath id="tc1"><rect class="ty1" x="56" y="270" width="384.8" height="30"/></clipPath><clipPath id="tc2"><rect class="ty2" x="56" y="270" width="371.6" height="30"/></clipPath><clipPath id="tc3"><rect class="ty3" x="56" y="270" width="305.6" height="30"/></clipPath><linearGradient id="namegrad" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="576" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="#9D8CFF"/><stop offset=".5" stop-color="#FF6A3D"/><stop offset="1" stop-color="#FFB547"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1040 0" dur="12s" repeatCount="indefinite"/></linearGradient><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D8CFF"/><stop offset=".5" stop-color="#2DD4BF"/><stop offset="1" stop-color="#FF6A3D"/></linearGradient>
+  <linearGradient id="h-violet-coral" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9D8CFF"/><stop offset="1" stop-color="#FF6A3D"/></linearGradient><linearGradient id="h-violet-pink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9D8CFF"/><stop offset="1" stop-color="#FF5C8A"/></linearGradient><linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9D8CFF"/><stop offset=".35" stop-color="#FF6A3D"/><stop offset=".65" stop-color="#FFB547"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient><radialGradient id="orb-violet"><stop offset="0" stop-color="#9D8CFF" stop-opacity="0.3"/><stop offset="1" stop-color="#9D8CFF" stop-opacity="0"/></radialGradient><radialGradient id="orb-coral"><stop offset="0" stop-color="#FF6A3D" stop-opacity="0.3"/><stop offset="1" stop-color="#FF6A3D" stop-opacity="0"/></radialGradient><radialGradient id="orb-teal"><stop offset="0" stop-color="#2DD4BF" stop-opacity="0.3"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient><radialGradient id="orb-amber"><stop offset="0" stop-color="#FFB547" stop-opacity="0.3"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient><radialGradient id="orb-pink"><stop offset="0" stop-color="#FF5C8A" stop-opacity="0.3"/><stop offset="1" stop-color="#FF5C8A" stop-opacity="0"/></radialGradient><clipPath id="tc0"><rect class="ty0" x="56" y="270" width="332.0" height="30"/></clipPath><clipPath id="tc1"><rect class="ty1" x="56" y="270" width="384.8" height="30"/></clipPath><clipPath id="tc2"><rect class="ty2" x="56" y="270" width="371.6" height="30"/></clipPath><clipPath id="tc3"><rect class="ty3" x="56" y="270" width="305.6" height="30"/></clipPath><clipPath id="tc4"><rect class="ty4" x="56" y="270" width="252.8" height="30"/></clipPath><linearGradient id="namegrad" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="576" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="#9D8CFF"/><stop offset=".5" stop-color="#FF6A3D"/><stop offset="1" stop-color="#FFB547"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1040 0" dur="12s" repeatCount="indefinite"/></linearGradient><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D8CFF"/><stop offset=".5" stop-color="#2DD4BF"/><stop offset="1" stop-color="#FF6A3D"/></linearGradient>
 </defs>
 <rect width="1280" height="400" rx="16" fill="#0B0E14"/>
 <g clip-path="url(#frame)">
@@ -124,6 +141,8 @@
 <rect class="cu2" x="58" y="273" width="11" height="24" fill="#2DD4BF"/>
 <g clip-path="url(#tc3)"><text x="56" y="292" class="mono" font-size="22" font-weight="600" text-anchor="start" fill="#FF5C8A">real-time multimodal ML</text></g>
 <rect class="cu3" x="58" y="273" width="11" height="24" fill="#FF5C8A"/>
+<g clip-path="url(#tc4)"><text x="56" y="292" class="mono" font-size="22" font-weight="600" text-anchor="start" fill="#FFB547">AI product thinking</text></g>
+<rect class="cu4" x="58" y="273" width="11" height="24" fill="#FFB547"/>
 <text x="56" y="344" class="mono sub" font-size="12" font-weight="500" text-anchor="start" letter-spacing="1">ML INTERN @ IISc BENGALURU  ·  B.TECH CSE @ SRM IST  ·  AWS CERTIFIED ML ENGINEER</text>
 <rect x="56" y="358" width="96" height="3" rx="1.5" fill="url(#rainbow)"/>
 <circle cx="1000" cy="196" r="138" fill="none" stroke="url(#ringgrad)" stroke-width="1.5" stroke-dasharray="2 9" class="spin" opacity=".9"/>

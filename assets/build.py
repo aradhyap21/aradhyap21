@@ -125,8 +125,9 @@ TYPED = [  # (phrase, hue) — cycles in the banner's typing line
     ("building autonomous AI agents", "violet"),
     ("LLMs · RAG · LangGraph · MCP", "teal"),
     ("real-time multimodal ML", "pink"),
+    ("AI product thinking", "amber"),
 ]
-PERIOD = 16  # seconds for one full cycle of TYPED
+PERIOD = 4 * len(TYPED)  # seconds for one full cycle of TYPED
 
 
 def typing_css(widths):
@@ -156,8 +157,8 @@ def typing_css(widths):
     100% {{ opacity: 0; }} }}
   .cu{i} {{ opacity: 0; animation: cu{i} {PERIOD}s infinite; }}""")
     still = " ".join(f".ty{i} {{ transform: scaleX(0); }}" for i in range(1, n))
-    css.append("  @media (prefers-reduced-motion: reduce) { .ty0, .ty1, .ty2, .ty3, .cu0, .cu1, .cu2, .cu3 "
-               "{ animation: none !important; } " + still + " }")
+    sel = ", ".join([f".ty{i}" for i in range(n)] + [f".cu{i}" for i in range(n)])
+    css.append("  @media (prefers-reduced-motion: reduce) { " + sel + " { animation: none !important; } " + still + " }")
     return "\n".join(css)
 
 
