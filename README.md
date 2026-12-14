@@ -14,6 +14,7 @@ I'm a Computer Science & Engineering undergraduate at **SRM Institute of Science
 
 - **Currently:** ML Intern at the **Indian Institute of Science (IISc), Bengaluru**, building autonomous AI systems for scientific research
 - **Focus areas:** LLMs, Retrieval-Augmented Generation, agentic workflows (LangGraph, MCP), multimodal ML
+- **Growing into:** AI product management — understanding user problems, prioritizing what matters, and turning models into products people use
 - **Certified:** AWS Machine Learning Engineer – Associate · AWS AI Practitioner
 - **Education:** B.Tech, CSE (Software Engineering) · CGPA 8.5/10 · Expected May 2027
 
@@ -128,7 +129,7 @@ I'm a Computer Science & Engineering undergraduate at **SRM Institute of Science
 
 ### Let's build something together
 
-Open to collaboration on AI/ML research, agentic systems, and production ML engineering.
+Open to collaboration on AI/ML research, agentic systems, production ML engineering, and AI product management.
 
 <a href="https://www.linkedin.com/in/aradhya-rahul-pandey-788790301"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-linkedin-dark.svg"><img src="assets/pill-linkedin-light.svg" alt="LinkedIn"></picture></a> <a href="mailto:arp21092005@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-email-dark.svg"><img src="assets/pill-email-light.svg" alt="Email"></picture></a> <a href="https://github.com/aradhyap21"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-github-dark.svg"><img src="assets/pill-github-light.svg" alt="GitHub"></picture></a>
 
